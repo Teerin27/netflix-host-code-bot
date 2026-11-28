@@ -1,0 +1,18 @@
+# ห้ามให้ไฟล์ลับหลุดเข้า build context / image
+.env
+.env.*
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.gitignore
+.vscode/
+.idea/
+*.md
+test_*.py
+Dockerfile
+docker-compose.yml
+.dockerignore

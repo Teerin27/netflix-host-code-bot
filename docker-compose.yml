@@ -1,0 +1,24 @@
+services:
+  discord-bot:
+    build: .
+    image: netflix-host-code-bot
+    container_name: netflix-host-code-bot
+    # อ่านค่าลับจาก .env ที่อยู่ข้างไฟล์นี้ (ไม่ถูกฝังใน image)
+    env_file: .env
+    # เปิดเครื่อง/docker รีสตาร์ท แล้วบอทขึ้นเอง และรีสตาร์ทเองถ้าล่ม
+    restart: unless-stopped
+    # ล็อกสิทธิ์ให้เหลือน้อยที่สุด
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    # กัน log โตไม่จำกัด
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
